@@ -38,23 +38,23 @@ jobs:
         run: |
           set -euo pipefail
           cat > /tmp/notes.md <<'NOTES_EOF'
-sky-radar 1.0.0
-
-First public release. sky-radar is a read-only GPS sky radar for the Linux terminal, drawn from gpsd. It works with any GNSS receiver that gpsd supports, uses only the Python 3 standard library and curses, and never shows latitude, longitude or altitude.
-
-- Polar scope: centre = zenith, rim = horizon, north up, with a sweeping beam and faint trails of how each satellite drifts
-- Signal bars: per-satellite C/N0 in dB-Hz, plus an ASCII sparkline history
-- GPS clock: GPS UTC, local time, and the system-minus-GPS offset (displayed only; the system clock is never set)
-- Constellation colours for GPS, GLONASS, Galileo, SBAS and QZSS, with [brackets] marking satellites used in the fix
-- `--demo` feeds a synthetic sky, so it runs with no gpsd and no receiver, and its snapshots are safe to share
-- `--snapshot` writes an SVG sky plot
-
-Run from source:
-```sh
-tar xzf sky-radar-1.0.0.tar.gz && cd sky-radar-1.0.0
-./run.sh --demo
-```
-NOTES_EOF
+          sky-radar 1.0.0
+          
+          First public release. sky-radar is a read-only GPS sky radar for the Linux terminal, drawn from gpsd. It works with any GNSS receiver that gpsd supports, uses only the Python 3 standard library and curses, and never shows latitude, longitude or altitude.
+          
+          - Polar scope: centre = zenith, rim = horizon, north up, with a sweeping beam and faint trails of how each satellite drifts
+          - Signal bars: per-satellite C/N0 in dB-Hz, plus an ASCII sparkline history
+          - GPS clock: GPS UTC, local time, and the system-minus-GPS offset (displayed only; the system clock is never set)
+          - Constellation colours for GPS, GLONASS, Galileo, SBAS and QZSS, with [brackets] marking satellites used in the fix
+          - `--demo` feeds a synthetic sky, so it runs with no gpsd and no receiver, and its snapshots are safe to share
+          - `--snapshot` writes an SVG sky plot
+          
+          Run from source:
+          ```sh
+          tar xzf sky-radar-1.0.0.tar.gz && cd sky-radar-1.0.0
+          ./run.sh --demo
+          ```
+          NOTES_EOF
           if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "release v1.0.0 already exists; leaving it alone"
             exit 0
